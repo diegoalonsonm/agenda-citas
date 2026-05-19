@@ -209,6 +209,20 @@ El campo `capacidad_max` permite reducir la capacidad de un día específico sin
 
 El campo `salas_bloqueadas` permite bloqueos parciales. Si solo una sala está fuera de servicio, la capacidad efectiva se reduce en 1 sin cerrar el día completo.
 
+### Tabla: `empleados`
+| Campo | Tipo | Notas |
+|---|---|---|
+| id | UUID | PK |
+| nombre | VARCHAR | |
+| apellido | VARCHAR | |
+| puesto | VARCHAR | ej: doctora, recepcionista |
+| estado | VARCHAR | activo / inactivo |
+| nombre_usuario | VARCHAR | Único, para login en el panel |
+| contraseña | VARCHAR | Hasheada con bcrypt |
+| correo | VARCHAR | |
+| cedula | VARCHAR | |
+| creado_en | TIMESTAMP | |
+
 ### Lógica de disponibilidad
 
 Un slot es válido si cumple todas estas condiciones:
@@ -256,7 +270,8 @@ Esto cubre casos como una cita de 60 min a las 3:00pm que solapa con una nueva c
 | Modelo LLM | Gemini 2.5 Flash |
 | Recordatorios | Dentro del scope de V1, via N8N scheduler |
 | Catálogo de tratamientos | Tabla en BD, editable desde el panel |
-| Fuera de scope V1 | Modelo local (Gemma), API Express, sistema de colas complejas |
+| Autenticación V1 | Login básico con usuario/contraseña (bcrypt), sin RBAC |
+| Fuera de scope V1 | Modelo local (Gemma), API Express, sistema de colas complejas, RBAC |
 
 ---
 

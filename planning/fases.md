@@ -3,7 +3,7 @@
 ### Fase 1 — Base de Datos
 Construir la fundación sobre la que todo lo demás opera. Nada del sistema funciona correctamente sin esto resuelto primero.
 
-- Diseño final del esquema en Supabase: tablas `pacientes`, `tratamientos`, `citas`, `conversaciones`, `horario_clinica`, `bloqueos`
+- Diseño final del esquema en Supabase: tablas `pacientes`, `tratamientos`, `citas`, `conversaciones`, `horario_clinica`, `bloqueos`, `empleados`
 - Definición de todos los estados de citas y enums
 - Configuración de RLS (Row Level Security) en Supabase
 - Datos de prueba: horario de la clínica, catálogo inicial de tratamientos, pacientes de ejemplo
