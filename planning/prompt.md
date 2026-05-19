@@ -1,0 +1,2 @@
+necesito que accedas al archivo plan.md para que lo leas y entiendas que se quiere desarrollar. cuando hayas hecho eso, ve al otro archivo fases.md y lee lo que dice la fase llamada: ### Fase 1 — Base de Datos
+ya hay una parte comenzada, que es la creacion de las tablas, pero el resto sigue pendiente. quiero que analices el producto y requerimientos del plan.md y que empieces a implementar la fase 1 de fases.md
