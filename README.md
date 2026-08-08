@@ -12,10 +12,10 @@ Patients can book, reschedule, or cancel appointments through a messaging bot (W
 |---|---|
 | Database | PostgreSQL (Supabase) |
 | Bot engine | N8N workflows |
-| AI / NLP | Gemini |
+| AI / NLP | Ollama (llama3.2) en el MVP — Gemini en producción |
 | Frontend | Next.js (Server Components) |
-| Messaging | Telegram (dev), WhatsApp Business API (prod) |
-| Reminders | N8N scheduled triggers |
+| Messaging | Telegram (demo), WhatsApp Business API (prod) |
+| Reminders | N8N scheduled triggers (planificado, fuera del MVP) |
 
 ## Key design decisions
 
@@ -27,7 +27,50 @@ Patients can book, reschedule, or cancel appointments through a messaging bot (W
 
 ## Running locally
 
-_Setup instructions will be added as the project progresses._
+### 1. Base de datos (Supabase)
+
+Ejecuta en el SQL Editor de Supabase, en orden:
+
+```
+db/001_schema.sql
+db/002_seeds.sql
+db/003_slots_function.sql
+```
+
+Verifica con la query de comprobación al final de `003_slots_function.sql`.
+
+### 2. Bot (n8n + Telegram + Ollama)
+
+Ver `n8n/README.md` para el detalle. Resumen:
+
+```bash
+ollama pull llama3.2:latest
+ollama serve
+# Edita n8n/w1_handler.js para reemplazar los placeholders
+# (SUPABASE_KEY, TELEGRAM_BOT_TOKEN, DOCTORA_TELEGRAM_CHAT_ID, etc.)
+cd n8n && node build_workflow.mjs
+# Importa n8n/w1_workflow.json en n8n y activa el workflow
+```
+
+### 3. Vista web (Next.js)
+
+```bash
+cd web
+cp .env.local.example .env.local   # edita con SUPABASE_URL y SUPABASE_KEY
+npm install
+npm run dev
+# Abre http://localhost:3000
+```
+
+### 4. Demo end-to-end
+
+1. Crea un bot con @BotFather y copia el token.
+2. Conversa con el bot desde tu Telegram como paciente: cédula → agendar →
+   tratamiento → fecha ("mañana") → slot → confirmar.
+3. Verifica que la cita nueva aparezca en la vista web (puede tardar hasta 30s).
+4. Como doctora, en otro chat de Telegram, sigue las instrucciones de
+   `n8n/README.md` §3 para obtener tu chat_id, configurarlo, y probar los
+   comandos `/pacientes`, `/responder <id>`, `/devolver`.
 
 ## Status
 
